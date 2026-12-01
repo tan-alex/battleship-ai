@@ -5,3 +5,12 @@ __pycache__/
 .ipynb_checkpoints/
 .DS_Store
 results/*.csv
+dist/
+build/
+*.egg-info/
+.env
+.env.*
+*.pem
+*.key
+.vscode/
+.idea/

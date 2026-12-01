@@ -47,6 +47,9 @@ class Board:
         self.left[ship] -= 1
         return SUNK if self.left[ship] == 0 else HIT
 
+    def ship_cells(self, r, c):
+        return [(int(i), int(j)) for i, j in np.argwhere(self.grid == self.grid[r, c])]
+
     def done(self):
         return all(n == 0 for n in self.left.values())
 

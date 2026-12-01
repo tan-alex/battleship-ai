@@ -64,3 +64,9 @@ def test_random_board_is_seeded():
     a = Board.random(seed=7)
     b = Board.random(seed=7)
     assert (a.grid == b.grid).all()
+
+
+def test_ship_cells():
+    board = Board(5)
+    board.place(3, 1, 1, horizontal=False)
+    assert board.ship_cells(2, 1) == [(1, 1), (2, 1), (3, 1)]

@@ -5,6 +5,24 @@ import numpy as np
 from battleship.board import HIT, SHIPS, SUNK
 
 
+def placements(size, length):
+    cells = []
+    for r in range(size):
+        for c in range(size - length + 1):
+            cells.append([(r, c + i) for i in range(length)])
+            cells.append([(c + i, r) for i in range(length)])
+    return cells
+
+
+def masks(size, length):
+    # one row per placement, one column per square
+    out = np.zeros((2 * size * (size - length + 1), size * size), dtype=bool)
+    for i, cells in enumerate(placements(size, length)):
+        for r, c in cells:
+            out[i, r * size + c] = True
+    return out
+
+
 class Strategy:
     def __init__(self, size=10, ships=SHIPS, seed=None):
         self.size = size

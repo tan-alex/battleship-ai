@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from battleship.strategies.base import Strategy
+from battleship.strategies.base import Strategy, placements
 
 
 class Probability(Strategy):
@@ -18,7 +18,7 @@ class Probability(Strategy):
 
         counts = np.zeros((self.size, self.size))
         for length in self.left:
-            for cells in self.placements(length):
+            for cells in placements(self.size, length):
                 if any(blocked[cell] for cell in cells):
                     continue
                 hits = sum(cell in self.hits for cell in cells)
@@ -27,9 +27,3 @@ class Probability(Strategy):
                 for cell in cells:
                     counts[cell] += 1 + hits
         return counts
-
-    def placements(self, length):
-        for r in range(self.size):
-            for c in range(self.size - length + 1):
-                yield [(r, c + i) for i in range(length)]
-                yield [(c + i, r) for i in range(length)]
